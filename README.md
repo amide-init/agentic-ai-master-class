@@ -4,6 +4,12 @@ Course code for the **Build Your First AI Agent** masterclass. You will see why
 a plain LLM call can't answer "What's the weather right now? Save it to my
 notes.", then build an agent that can, first by hand and then with LangGraph.
 
+## Watch the video
+
+[![Build Your First AI Agent: watch on YouTube](https://img.youtube.com/vi/POd8TUGr4ok/hqdefault.jpg)](https://youtu.be/POd8TUGr4ok)
+
+Click the image to watch the masterclass on YouTube: https://youtu.be/POd8TUGr4ok
+
 ## What's in this folder
 
 | File | What it is |
