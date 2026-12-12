@@ -10,7 +10,18 @@ notes.", then build an agent that can, first by hand and then with LangGraph.
 
 Click the image to watch the masterclass on YouTube: https://youtu.be/POd8TUGr4ok
 
-## What's in this folder
+## 30 Days of Agentic AI
+
+This repo also holds the **30 Days of Agentic AI** course: one folder per day,
+from Python basics to a deployed multi-agent system.
+
+| Folder | Topic |
+|--------|-------|
+| [`day01/`](day01/) | Setup and Python basics: variables, strings, lists, dicts |
+
+The masterclass code lives in [`demo/`](demo/).
+
+## What's in the `demo/` folder
 
 | File | What it is |
 |------|------------|
@@ -20,7 +31,6 @@ Click the image to watch the masterclass on YouTube: https://youtu.be/POd8TUGr4o
 | `agent_graph.png` | A picture of the LangGraph agent (made by `agentV2.py --save-graph`). |
 | `notes.txt` | The "notes file" the agent writes to. Created automatically. |
 | `requirements.txt` | Python packages you need. |
-| `.env.example` | Template for your API key. |
 
 ## Prerequisites
 
@@ -31,7 +41,7 @@ Click the image to watch the masterclass on YouTube: https://youtu.be/POd8TUGr4o
 ## Setup
 
 ```bash
-# 1. Get into the project folder
+# 1. Get into the project folder (the repo root)
 cd course
 
 # 2. Create and activate a virtual environment
@@ -39,13 +49,16 @@ python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
 # 3. Install the packages
-pip install -r requirements.txt
+pip install -r demo/requirements.txt
 
-# 4. Add your API key
+# 4. Add your API key (.env lives in the repo root)
 cp .env.example .env               # Windows: copy .env.example .env
+
+# 5. Go into the demo folder to run the lessons
+cd demo
 ```
 
-Open `.env` and replace the placeholder with your real key:
+Open `.env` in the repo root and replace the placeholder with your real key:
 
 ```
 OPENAI_API_KEY=sk-...
@@ -70,6 +83,8 @@ If you switch to a non-reasoning model such as `gpt-4o-mini`, remove the
 needed for reasoning models.
 
 ## Run the lessons
+
+Run every command below from inside `demo/`.
 
 ### Step 0: your first LLM call
 
@@ -165,8 +180,8 @@ Every agent here runs the same loop:
 
 | Problem | Fix |
 |---------|-----|
-| `OpenAIError: The api_key client option must be set` | `.env` is missing or has no `OPENAI_API_KEY`. Run the script from the project folder. |
+| `OpenAIError: The api_key client option must be set` | `.env` is missing or has no `OPENAI_API_KEY`. Put `.env` in the repo root (next to `.env.example`) and run the scripts from `demo/`. |
 | `model_not_found` or a 404 about the model | Your account can't use that model. Set `MODEL=` in `.env` to one you have access to. |
 | Error about `reasoning_effort` | You're on a non-reasoning model. Remove `reasoning_effort="none"` (see [Choosing a model](#choosing-a-model-optional)). |
-| `ModuleNotFoundError` | Activate the virtual environment and run `pip install -r requirements.txt`. |
+| `ModuleNotFoundError` | Activate the virtual environment and run `pip install -r demo/requirements.txt`. |
 | Weather shows "(offline fallback)" | wttr.in couldn't be reached. The demo keeps going with fake data. |
