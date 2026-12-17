@@ -1,0 +1,19 @@
+[
+  {
+    "role": "user",
+    "content": "Trains to Kolkata?"
+  },
+  {
+    "role": "assistant",
+    "content": "Found 3 trains"
+  }
+][
+  {
+    "role": "user",
+    "content": "Trains to Kolkata?"
+  },
+  {
+    "role": "assistant",
+    "content": "Found 3 trains"
+  }
+]
